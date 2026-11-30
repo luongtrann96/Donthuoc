@@ -1,73 +1,5 @@
 [
  {
-  "name": "Kháng sinh NL",
-  "dx": "Sau phẫu thuật thoát vị bẹn phải thường",
-  "drugs": [
-   {
-    "n": "Vigentin 875/125mg",
-    "a": "Amoxicillin + Clavulanic",
-    "g": "Kháng sinh",
-    "q": "14",
-    "days": "10",
-    "unit": "viên",
-    "how": "Uống",
-    "m": "1",
-    "t": "",
-    "e": "1",
-    "when": "sau ăn",
-    "free": ""
-   },
-   {
-    "n": "Flagyl 250 mg",
-    "a": "Metronidazol",
-    "g": "Kháng sinh",
-    "q": "20",
-    "days": "7",
-    "unit": "viên",
-    "how": "Uống",
-    "m": "2",
-    "t": 0,
-    "e": "2",
-    "when": "sau ăn",
-    "free": ""
-   }
-  ]
- },
- {
-  "name": "RLTH",
-  "dx": "Tắc nghẽn ruột khác và/hoặc không xác định- Bán tắc ruột/Rối loạn chức năng ruột",
-  "drugs": [
-   {
-    "n": "No-spa 40 mg",
-    "a": "Drotaverine",
-    "g": "GIẢM ĐAU , GIẢM CO THẮT",
-    "q": "14",
-    "days": "5",
-    "unit": "viên",
-    "how": "Uống",
-    "m": "2",
-    "t": "",
-    "e": "2",
-    "when": "sau ăn",
-    "free": ""
-   },
-   {
-    "n": "Enterogermina Gut Defense 2 tỷ/5ml Opella",
-    "a": "Bacillus clausii (2x10^9cfu)",
-    "g": "",
-    "q": "",
-    "days": "5",
-    "unit": "ống",
-    "how": "Uống",
-    "m": 1,
-    "t": 0,
-    "e": 1,
-    "when": "sau ăn",
-    "free": ""
-   }
-  ]
- },
- {
   "name": "fdddd",
   "dx": "",
   "drugs": [
@@ -112,6 +44,94 @@
     "e": "",
     "when": "sau ăn",
     "free": "Uống 01 khi ngứa nhiều , ngày 01 viên"
+   }
+  ]
+ },
+ {
+  "name": "Kháng sinh NL",
+  "dx": "Sau phẫu thuật thoát vị bẹn phải thường",
+  "drugs": [
+   {
+    "n": "Vigentin 875/125mg",
+    "a": "Amoxicillin + Clavulanic",
+    "g": "Kháng sinh",
+    "q": "14",
+    "days": "10",
+    "unit": "viên",
+    "how": "Uống",
+    "m": "1",
+    "t": "",
+    "e": "1",
+    "when": "sau ăn",
+    "free": ""
+   },
+   {
+    "n": "Flagyl 250 mg",
+    "a": "Metronidazol",
+    "g": "Kháng sinh",
+    "q": "20",
+    "days": "7",
+    "unit": "viên",
+    "how": "Uống",
+    "m": "2",
+    "t": 0,
+    "e": "2",
+    "when": "sau ăn",
+    "free": ""
+   }
+  ]
+ },
+ {
+  "name": "Phì đại [tăng sản] tuyến tiền liệt có biến chứng tắc nghẽn đường tiểu dưới",
+  "dx": "Phì đại [tăng sản] tuyến tiền liệt có biến chứng tắc nghẽn đường tiểu dưới",
+  "drugs": [
+   {
+    "n": "Xatral XL 10mg",
+    "a": "Alfuzosin",
+    "g": "Tiền liệt tuyến (Alpha-blockers)",
+    "q": "",
+    "days": "10",
+    "unit": "viên",
+    "how": "Uống",
+    "m": "",
+    "t": 0,
+    "e": 1,
+    "when": "sau ăn",
+    "free": "Uống 01 viên lúc 20h tối"
+   }
+  ]
+ },
+ {
+  "name": "RLTH",
+  "dx": "Tắc nghẽn ruột khác và/hoặc không xác định- Bán tắc ruột/Rối loạn chức năng ruột",
+  "drugs": [
+   {
+    "n": "No-spa 40 mg",
+    "a": "Drotaverine",
+    "g": "GIẢM ĐAU , GIẢM CO THẮT",
+    "q": "14",
+    "days": "5",
+    "unit": "viên",
+    "how": "Uống",
+    "m": "2",
+    "t": "",
+    "e": "2",
+    "when": "sau ăn",
+    "free": ""
+   },
+   {
+    "n": "Enterogermina Gut Defense 2 tỷ/5ml Opella",
+    "a": "Bacillus clausii (2x10^9cfu)",
+    "g": "",
+    "q": "",
+    "days": "5",
+    "unit": "ống",
+    "how": "Uống",
+    "m": 1,
+    "t": 0,
+    "e": 1,
+    "when": "sau ăn",
+    "free": ""
    }
   ]
  },
