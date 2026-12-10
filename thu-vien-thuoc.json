@@ -406,6 +406,20 @@
   "free": "Uống 1- 3 gói/ngày. Uống trước bữa ăn hoặc khi có triệu chứng khó tiêu."
  },
  {
+  "n": "Golistin-enema",
+  "a": "Dibasic Natri Phosphat, Monobasic Natri Phosphat",
+  "g": "TRĨ , NHUẬN TRÀNG",
+  "q": "",
+  "days": "",
+  "unit": "viên",
+  "how": "Uống",
+  "m": 1,
+  "t": 0,
+  "e": 1,
+  "when": "sau ăn",
+  "free": ""
+ },
+ {
   "n": "Geroline 1g/4ml",
   "a": "Citicoline",
   "g": "Não",
