@@ -404,5 +404,19 @@
   "e": 0,
   "when": "sau ăn",
   "free": "Uống 1- 3 gói/ngày. Uống trước bữa ăn hoặc khi có triệu chứng khó tiêu."
+ },
+ {
+  "n": "Geroline 1g/4ml",
+  "a": "Citicoline",
+  "g": "Não",
+  "q": "",
+  "days": "5",
+  "unit": "ống",
+  "how": "Pha NaCl truyền tĩnh mạch",
+  "m": 2,
+  "t": 0,
+  "e": 0,
+  "when": "",
+  "free": ""
  }
 ]
