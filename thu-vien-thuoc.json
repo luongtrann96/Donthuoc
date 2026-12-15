@@ -294,6 +294,20 @@
   "free": " Pha loãng tiêm tĩnh mạch chậm "
  },
  {
+  "n": "Floezy",
+  "a": "Tamsulosin",
+  "g": "Tiền liệt tuyến (Alpha-blockers)",
+  "q": "",
+  "days": "10",
+  "unit": "viên",
+  "how": "Uống",
+  "m": "",
+  "t": 0,
+  "e": 1,
+  "when": "sau ăn",
+  "free": "Uống  01 viên lúc 20h tối"
+ },
+ {
   "n": "Xatral XL 10mg",
   "a": "Alfuzosin",
   "g": "Tiền liệt tuyến (Alpha-blockers)",
@@ -308,18 +322,18 @@
   "free": "Uống 01 viên lúc 20h tối"
  },
  {
-  "n": "Floezy",
-  "a": "Tamsulosin",
-  "g": "Tiền liệt tuyến (Alpha-blockers)",
+  "n": "Edoz DHG",
+  "a": "Natri hydro carbonat (802mg), Acid Citric khan (620mg)",
+  "g": "ỨC CHẾ ACID , GIẢM TIẾT",
   "q": "",
-  "days": "10",
-  "unit": "viên",
+  "days": "5",
+  "unit": "gói",
   "how": "Uống",
-  "m": "",
+  "m": 2,
   "t": 0,
-  "e": 1,
-  "when": "sau ăn",
-  "free": "Uống  01 viên lúc 20h tối"
+  "e": 2,
+  "when": "sau ăn 1h",
+  "free": ""
  },
  {
   "n": "Haxium 40 DHG",
@@ -364,20 +378,6 @@
   "free": "Uống sáng 01 gói , tối 01 gói sau ăn 2 tiếng"
  },
  {
-  "n": "Edoz DHG",
-  "a": "Natri hydro carbonat (802mg), Acid Citric khan (620mg)",
-  "g": "ỨC CHẾ ACID , GIẢM TIẾT",
-  "q": "",
-  "days": "5",
-  "unit": "gói",
-  "how": "Uống",
-  "m": 2,
-  "t": 0,
-  "e": 2,
-  "when": "sau ăn 1h",
-  "free": ""
- },
- {
   "n": "Enterogermina Gut Defense 2 tỷ/5ml Opella",
   "a": "Bacillus clausii (2x10^9cfu)",
   "g": "Men vi sinh",
@@ -406,20 +406,6 @@
   "free": "6 viên trong 4 ngày đầu, 4 viên trong 3 ngày tiếp theo."
  },
  {
-  "n": "Sorbitol 5g DHG",
-  "a": "Sorbitol",
-  "g": "TRĨ , NHUẬN TRÀNG",
-  "q": "",
-  "days": "1",
-  "unit": "hộp",
-  "how": "Uống",
-  "m": 1,
-  "t": 0,
-  "e": 0,
-  "when": "sau ăn",
-  "free": "Uống 1- 3 gói/ngày. Uống trước bữa ăn hoặc khi có triệu chứng khó tiêu."
- },
- {
   "n": "Golistin-enema",
   "a": "Dibasic Natri Phosphat, Monobasic Natri Phosphat",
   "g": "TRĨ , NHUẬN TRÀNG",
@@ -432,6 +418,20 @@
   "e": 1,
   "when": "sau ăn",
   "free": ""
+ },
+ {
+  "n": "Sorbitol 5g DHG",
+  "a": "Sorbitol",
+  "g": "TRĨ , NHUẬN TRÀNG",
+  "q": "",
+  "days": "1",
+  "unit": "hộp",
+  "how": "Uống",
+  "m": 1,
+  "t": 0,
+  "e": 0,
+  "when": "sau ăn",
+  "free": "Uống 1- 3 gói/ngày. Uống trước bữa ăn hoặc khi có triệu chứng khó tiêu."
  },
  {
   "n": "Geroline 1g/4ml",
@@ -448,8 +448,8 @@
   "free": ""
  },
  {
-  "n": "1250Combilipid MCT Peri injection",
-  "a": "8%/500ml + 16%/500ml + 20%/250ml); 1.250ml",
+  "n": "375Combilipid MCT Peri injection",
+  "a": "8%/150ml + 16%/150ml + 20%/75ml); 375ml",
   "g": "DỊCH TRUYỀN",
   "q": "",
   "days": "1",
@@ -462,8 +462,8 @@
   "free": "Truyền tĩnh mạch 40 giọt/phút"
  },
  {
-  "n": "375Combilipid MCT Peri injection",
-  "a": "8%/150ml + 16%/150ml + 20%/75ml); 375ml",
+  "n": "1250Combilipid MCT Peri injection",
+  "a": "8%/500ml + 16%/500ml + 20%/250ml); 1.250ml",
   "g": "DỊCH TRUYỀN",
   "q": "",
   "days": "1",
