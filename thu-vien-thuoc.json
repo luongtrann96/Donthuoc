@@ -2,7 +2,7 @@
  {
   "n": "Augmentin 1g GSK",
   "a": "Amoxicillin, Clavulanic acid",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "",
   "days": "7",
   "unit": "viên",
@@ -16,7 +16,7 @@
  {
   "n": "Augmentin 250mg/31.25mg",
   "a": "Amoxicillin, Clavulanic acid",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "",
   "days": "6",
   "unit": "gói",
@@ -30,7 +30,7 @@
  {
   "n": "Augmentin 625mg GSK ",
   "a": "Amoxicillin, Clavulanic acid",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "",
   "days": "7",
   "unit": "viên",
@@ -44,7 +44,7 @@
  {
   "n": "Flagyl 250 mg",
   "a": "Metronidazol",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "20",
   "days": "7",
   "unit": "viên",
@@ -58,7 +58,7 @@
  {
   "n": "Lecifex 500 mg",
   "a": "Levofloxacin",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "14",
   "days": "7",
   "unit": "viên",
@@ -72,7 +72,7 @@
  {
   "n": "Moxilen 500mg",
   "a": "Amoxicilin",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "",
   "days": "7",
   "unit": "viên",
@@ -86,7 +86,7 @@
  {
   "n": "Vigentin 250/31.25 mg",
   "a": "Amoxicillin + Clavulanic",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "14",
   "days": "10",
   "unit": "gói",
@@ -100,7 +100,7 @@
  {
   "n": "Vigentin 500/62.5mg",
   "a": "Amoxicillin + Clavulanic",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "14",
   "days": "10",
   "unit": "viên",
@@ -114,7 +114,7 @@
  {
   "n": "Vigentin 875/125mg",
   "a": "Amoxicillin + Clavulanic",
-  "g": "Kháng sinh",
+  "g": "KHÁNG SINH",
   "q": "14",
   "days": "10",
   "unit": "viên",
