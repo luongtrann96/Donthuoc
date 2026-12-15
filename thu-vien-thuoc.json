@@ -488,5 +488,19 @@
   "e": 0,
   "when": "",
   "free": "Truyền tĩnh mạch 40 giọt/phút"
+ },
+ {
+  "n": "Calcolife",
+  "a": "Mỗi 1 ml dung dịch uống chứa: Calci lactat pentahydrat (tương đương với 8,45 mg calci) 65 mg ",
+  "g": "CANXI",
+  "q": "",
+  "days": "1",
+  "unit": "hộp",
+  "how": "Uống",
+  "m": 1,
+  "t": 0,
+  "e": 0,
+  "when": "sau ăn",
+  "free": "Uống sáng 01 ống sau ăn"
  }
 ]
