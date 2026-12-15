@@ -308,6 +308,20 @@
   "free": "Uống 01 viên lúc 20h tối"
  },
  {
+  "n": "Floezy",
+  "a": "Tamsulosin",
+  "g": "Tiền liệt tuyến (Alpha-blockers)",
+  "q": "",
+  "days": "10",
+  "unit": "viên",
+  "how": "Uống",
+  "m": "",
+  "t": 0,
+  "e": 1,
+  "when": "sau ăn",
+  "free": "Uống  01 viên lúc 20h tối"
+ },
+ {
   "n": "Haxium 40 DHG",
   "a": "Esomeprazole ",
   "g": "ỨC CHẾ ACID , GIẢM TIẾT",
