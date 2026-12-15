@@ -226,7 +226,7 @@
  {
   "n": "Medrol 4mg Pfizer",
   "a": "Methylprednisolone ",
-  "g": "Dị ứng",
+  "g": "DỊ ỨNG",
   "q": "",
   "days": "5",
   "unit": "viên",
@@ -240,7 +240,7 @@
  {
   "n": "Ondansetron BFS 8mg/4ml",
   "a": "Ondansetron",
-  "g": "Dị ứng",
+  "g": "DỊ ỨNG",
   "q": "01",
   "days": "1",
   "unit": "ống",
@@ -254,7 +254,7 @@
  {
   "n": "Telfast HD 180 mg",
   "a": "Fexofenadin",
-  "g": "Dị ứng",
+  "g": "DỊ ỨNG",
   "q": "10",
   "days": "5",
   "unit": "viên",
@@ -268,7 +268,7 @@
  {
   "n": "Telfor 30mg DHG",
   "a": "Fexofenadin Hydroclorid",
-  "g": "Dị ứng",
+  "g": "DỊ ỨNG",
   "q": "",
   "days": "5",
   "unit": "viên",
@@ -282,7 +282,7 @@
  {
   "n": "Vincomid 10mg/2ml",
   "a": "Metoclopramid hydroclorid",
-  "g": "Dị ứng",
+  "g": "DỊ ỨNG",
   "q": "01",
   "days": "1",
   "unit": "ống",
