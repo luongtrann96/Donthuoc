@@ -2570,11 +2570,11 @@ try{Object.assign(GH,JSON.parse(localStorage.getItem(GK)||"{}"))}catch(e){}
 let EMB={};try{const s=String(GH_EMBED||"").trim();if(s)EMB=s[0]==="{"?JSON.parse(s):{t:s}}catch(e){EMB={}}
 let GHE=false;   // đang dùng token gắn sẵn trong trang (không ghi vào bộ nhớ máy)
 if(!GH.t&&EMB.t&&!GH.off){GH.t=EMB.t;GHE=true}
-if(!GH.o){
- if(EMB.o){GH.o=EMB.o;GH.r=EMB.r||GH.r}
- else if(/\.github\.io$/i.test(location.hostname)){GH.o=location.hostname.split(".")[0];const seg=location.pathname.split("/").filter(Boolean)[0];GH.r=(seg&&!/\.html?$/i.test(seg))?decodeURIComponent(seg):location.hostname}
-}
-const GHO=()=>GH.o||"luongtrann96",GHR=()=>GH.r||"Donthuoc";
+/* Thư viện thuốc + đơn mẫu LUÔN lấy từ kho của trang kê đơn (Donthuoc), dù trang phòng khám nằm ở kho nào */
+const SRC_O="luongtrann96",SRC_R="Donthuoc";
+if(!GH.o){GH.o=EMB.o||SRC_O;GH.r=EMB.o?(EMB.r||SRC_R):SRC_R}
+if(!GH.r)GH.r=SRC_R;
+const GHO=()=>GH.o||SRC_O,GHR=()=>GH.r||SRC_R;
 function persistGH(){const o=Object.assign({},GH);if(GHE)o.t="";try{localStorage.setItem(GK,JSON.stringify(o))}catch(e){}}
 function ghFields(){$("#gh_o").value=GH.o;$("#gh_r").value=GH.r;$("#gh_t").value=GHE?"":GH.t;$("#gh_emb").textContent=GHE?" · đang dùng mã gắn sẵn trong trang":GH.off&&EMB.t?" · đã tắt mã gắn sẵn":""}
 const SY={
@@ -2628,7 +2628,7 @@ async function ghPull(k,replace,manual){
   let list,exists=true;
   if(ghOn()){const g=await ghGet(y.p);list=g.list;exists=!!g.sha}
   else{
-   const url=location.protocol==="file:"?"https://"+GHO()+".github.io/"+GHR()+"/"+y.p:y.p;
+   const url="https://"+GHO().toLowerCase()+".github.io/"+GHR()+"/"+y.p;
    let r=null;try{r=await fetch(url+"?t="+Date.now(),{cache:"no-store"})}catch(e){}
    if(!r||!r.ok){if(manual)gm("chưa tải được file "+y.p+".","off");return}
    list=await r.json();exists=true;
@@ -2646,7 +2646,7 @@ async function ghPull(k,replace,manual){
  }catch(e){gm(ghErr(e),"warn")}
 }
 $("#gh_save").onclick=()=>{
- GH.o=$("#gh_o").value.trim();GH.r=$("#gh_r").value.trim();const t=$("#gh_t").value.trim();
+ GH.o=$("#gh_o").value.trim()||SRC_O;GH.r=$("#gh_r").value.trim()||SRC_R;const t=$("#gh_t").value.trim();
  if(t){GH.t=t;GHE=false;GH.off=false}else if(!GHE)GH.t="";
  persistGH();ghFields();gm("đã lưu cài đặt.");
  if(ghOn()){ghPull("lib",false,true);ghPull("tpl",false,true)}
