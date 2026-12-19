@@ -389,6 +389,25 @@ body.nopv #k_pv{display:inline-flex}
 .payf .seg{height:40px}
 .payf .btn{height:40px}
 .paid{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);justify-content:flex-end}
+.pays{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.pays .ph{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:6px}
+.pays .ph .sm{color:var(--mute);font-size:12px}
+.pays .tbl td{padding:6px 8px}.pays .tbl th{padding:7px 8px}
+.pays td.nw{white-space:nowrap}.pays td.pa{width:1%;text-align:right}
+.pays tr.rf td{color:var(--danger)}
+.pays tr.ped td{background:var(--hover);padding:8px}
+.edt{display:inline-block;font-size:10.5px;font-weight:600;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.pedf{display:grid;grid-template-columns:150px minmax(0,auto) 150px 110px;gap:8px;align-items:end}
+.pedf .wide{grid-column:span 2}
+.pedf .acts{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 0}
+.pedf input.amt{font-size:16px;font-weight:700;text-align:right}
+.pedf input{width:100%}
+.plog{margin-top:8px;font-size:12.5px;color:var(--mute)}
+.plog summary{cursor:pointer;font-weight:600;padding:4px 0}
+.plog ul{margin:4px 0 0;padding-left:18px;max-height:220px;overflow:auto}.plog li{margin:3px 0}
+.rfbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--dangerbg);font-size:13px}
+@container (max-width:620px){.pedf{grid-template-columns:1fr 1fr}.pedf .wide{grid-column:1/-1}}
+@media (max-width:620px){.pedf{grid-template-columns:1fr 1fr}.pedf .wide,.pedf>.fl:nth-child(2){grid-column:1/-1}}
 /* ===== bệnh nhân ===== */
 .pinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px}
 .pinfo div span{display:block;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.3px}
@@ -1099,13 +1118,14 @@ function qtyN(d){const days=num(d.days),s=num(d.m)+num(d.t)+num(d.e);return days
 function bill(v){
  const svc=Math.round(sumBy(v.svc||[],s=>num(s.qty)*pnum(s.pr)));
  const drug=sumBy(named(v.drugs),d=>Math.round(qtyN(d)*pnum(d.pr)));
- const gross=svc+drug,disc=Math.min(pnum(v.disc),gross),net=gross-disc,paid=sumBy(v.pays||[],p=>pnum(p.amt));
+ const gross=svc+drug,disc=Math.min(pnum(v.disc),gross),net=gross-disc,paid=sumBy(v.pays||[],pamt);
  return {svc,drug,gross,disc,net,paid,owe:v.st==="huy"?0:net-paid};
 }
 function vst(v){if(v.st==="huy")return "huy";if(v.st==="cho")return "cho";if(v.st==="kham")return "kham";return bill(v).owe>0?"thu":"xong"}
 const STL={cho:"Chờ khám",kham:"Đang khám",thu:"Chờ thu tiền",xong:"Hoàn thành",huy:"Đã hủy",hen:"Chưa đến",den:"Đã đến",lo:"Lỡ hẹn"};
 const badge=k=>`<span class="badge b-${k}">${STL[k]}</span>`;
 const METH={tm:"Tiền mặt",ck:"Chuyển khoản",the:"Quẹt thẻ"};
+const pamt=x=>x.rf?-pnum(x.amt):pnum(x.amt);   // lần "trả lại khách" tính âm
 const rcNo=v=>"PT"+String(v.date).slice(2).replace(/-/g,"")+"-"+p2(v.stt||0);
 const pSub=(p,at)=>[ageTxt(p.dob,at),p.sex,p.code].filter(Boolean).join(" · ");
 
@@ -1902,8 +1922,8 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ===================== THU TIỀN ===================== */
-let TT={vid:"",m:"tm",amt:false};
-RENDER.thutien=arg=>{if(arg&&MAP.v.has(arg)&&TT.vid!==arg){TT.vid=arg;TT.amt=false}ttLists();ttBill();if(arg&&innerWidth<=1060)setTimeout(()=>$("#tt_bill").scrollIntoView({block:"start"}),50)};
+let TT={vid:"",m:"tm",amt:false,ed:-1,em:"tm"};
+RENDER.thutien=arg=>{if(arg&&MAP.v.has(arg)&&TT.vid!==arg){TT.vid=arg;TT.amt=false;TT.ed=-1}ttLists();ttBill();if(arg&&innerWidth<=1060)setTimeout(()=>$("#tt_bill").scrollIntoView({block:"start"}),50)};
 REFRESH.thutien=ext=>{ttLists();if(ext||!$("#tt_bill").contains(document.activeElement))ttBill()};
 function ttRow(v,amt,lab){const p=P(v.pid);return `<div class="qrow${TT.vid===v.id?" on":""}" data-vid="${v.id}" tabindex="0"><div class="stt">${v.stt||"–"}</div><div class="who"><div class="nm">${esc(UP(p.name)||"(chưa có tên)")}</div><div class="sub">${v.date===todayStr()?"Hôm nay":fmtD(v.date)} · ${esc(pSub(p,v.date))}</div></div><div class="rt"><b class="num" style="color:var(--ink);font-size:14px">${money(amt)}</b>${lab||badge(vst(v))}</div></div>`}
 function ttLists(){
@@ -1912,7 +1932,7 @@ function ttLists(){
  const pre=all.filter(v=>v.st!=="xong"&&v.date===t&&bill(v).owe>0).sort((a,b)=>a.stt-b.stt);
  setPill("tt_n",due.length);$("#tt_owe").textContent=due.length?vnd(sumBy(due,v=>bill(v).owe)):"";
  $("#tt_list").innerHTML=(due.length?due.map(v=>ttRow(v,bill(v).owe)).join(""):`<div class="empty">Không có người bệnh nào chờ thu tiền.</div>`)+(pre.length?`<div class="qsec">Chưa khám xong – có thể thu trước (${pre.length})</div>`+pre.map(v=>ttRow(v,bill(v).owe)).join(""):"");
- const paid=[];all.forEach(v=>{const ps=(v.pays||[]).filter(x=>dOf(x.at)===t);if(ps.length)paid.push([v,sumBy(ps,x=>pnum(x.amt)),Math.max(...ps.map(x=>x.at))])});
+ const paid=[];all.forEach(v=>{const ps=(v.pays||[]).filter(x=>dOf(x.at)===t);if(ps.length)paid.push([v,sumBy(ps,pamt),Math.max(...ps.map(x=>x.at))])});
  paid.sort((x,y)=>y[2]-x[2]);
  setPill("tt_dn",paid.length);$("#tt_dsum").textContent=paid.length?vnd(sumBy(paid,x=>x[1])):"";
  $("#tt_done").innerHTML=paid.length?paid.map(([v,a])=>ttRow(v,a,bill(v).owe>0?'<span class="badge b-thu">Còn nợ</span>':'<span class="badge b-xong">Đã thu đủ</span>')).join(""):`<div class="empty">Hôm nay chưa thu khoản nào.</div>`;
@@ -1933,9 +1953,11 @@ function ttBill(){
    <span class="k">Tổng cộng</span><span class="v" id="tt_g">${vnd(b.gross)}</span>
    <span class="k">Giảm giá</span><input id="tt_disc" class="money" inputmode="numeric" value="${b.disc?money(b.disc):""}" placeholder="0" aria-label="Giảm giá">
    <span class="k">Phải thu</span><span class="v big" id="tt_net">${vnd(b.net)}</span>
-   ${(v.pays||[]).map((x,i)=>`<span class="k">Đã thu ${dOf(x.at)!==todayStr()?fmtD(dOf(x.at))+" ":""}${tstr(x.at)} · ${METH[x.m]||""}${x.note?" · "+esc(x.note):""} <button class="ib dng" data-pd="${i}" title="Xóa lần thu này" aria-label="Xóa lần thu này">✕</button></span><span class="v">${vnd(x.amt)}</span>`).join("")}
+   ${(v.pays||[]).length?`<span class="k">Đã thu</span><span class="v" id="tt_pd">${vnd(b.paid)}</span>`:""}
    <span class="k" id="tt_restk">${b.owe>=0?"Còn phải thu":"Thu thừa (trả lại khách)"}</span><span class="v big ${b.owe>0?"owe":"okc"}" id="tt_rest">${vnd(Math.abs(b.owe))}</span>
   </div>
+  ${ttPays(v)}
+  ${b.owe<0&&v.st!=="huy"?`<div class="rfbox"><span>Khách đã đưa thừa <b>${vnd(-b.owe)}</b>. Nếu đã trả lại tiền thừa cho khách thì bấm:</span><button class="btn" id="tt_rf">Ghi đã trả lại khách ${vnd(-b.owe)}</button></div>`:""}
   ${b.owe>0&&v.st!=="huy"?`<div class="payf">
    <label class="fl"><span>Số tiền thu</span><input class="amt" id="tt_amt" inputmode="numeric" value="${money(b.owe)}" autocomplete="off"></label>
    <div class="fl"><span>Hình thức</span><div class="seg" id="tt_m">${Object.entries(METH).map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${TT.m===k}">${l}</button>`).join("")}</div></div>
@@ -1946,7 +1968,7 @@ function ttBill(){
  </div>`;
  TT.amt=false;
 }
-function ttSums(v){const b=bill(v);$("#tt_g").textContent=vnd(b.gross);$("#tt_net").textContent=vnd(b.net);const r=$("#tt_rest");r.textContent=vnd(Math.abs(b.owe));r.className="v big "+(b.owe>0?"owe":"okc");$("#tt_restk").textContent=b.owe>=0?"Còn phải thu":"Thu thừa (trả lại khách)";const a=$("#tt_amt");if(a&&!TT.amt)a.value=money(Math.max(0,b.owe))}
+function ttSums(v){const b=bill(v);$("#tt_g").textContent=vnd(b.gross);const pd=$("#tt_pd");if(pd)pd.textContent=vnd(b.paid);$("#tt_net").textContent=vnd(b.net);const r=$("#tt_rest");r.textContent=vnd(Math.abs(b.owe));r.className="v big "+(b.owe>0?"owe":"okc");$("#tt_restk").textContent=b.owe>=0?"Còn phải thu":"Thu thừa (trả lại khách)";const a=$("#tt_amt");if(a&&!TT.amt)a.value=money(Math.max(0,b.owe))}
 function ttPay(){
  const v=MAP.v.get(TT.vid);if(!v)return;const amt=pnum($("#tt_amt").value);
  if(!amt){toast("Nhập số tiền thu");$("#tt_amt").focus();return}
@@ -1955,7 +1977,7 @@ function ttPay(){
  ttLists();ttBill();setTimeout(()=>{const x=$("#tt_prc");x&&x.focus()},30);
 }
 $("#tt_list").addEventListener("click",ttPick);$("#tt_done").addEventListener("click",ttPick);
-function ttPick(e){const r=e.target.closest("[data-vid]");if(!r)return;TT.vid=r.dataset.vid;TT.amt=false;history.replaceState(null,"","#/thutien/"+TT.vid);ttLists();ttBill();if(innerWidth<=1060)$("#tt_bill").scrollIntoView({block:"start",behavior:"smooth"});const a=$("#tt_amt");if(a&&innerWidth>1060){a.focus();a.select()}}
+function ttPick(e){const r=e.target.closest("[data-vid]");if(!r)return;if(TT.vid!==r.dataset.vid)TT.ed=-1;TT.vid=r.dataset.vid;TT.amt=false;history.replaceState(null,"","#/thutien/"+TT.vid);ttLists();ttBill();if(innerWidth<=1060)$("#tt_bill").scrollIntoView({block:"start",behavior:"smooth"});const a=$("#tt_amt");if(a&&innerWidth>1060){a.focus();a.select()}}
 $("#tt_bill").addEventListener("input",e=>{
  const v=MAP.v.get(TT.vid),t=e.target;if(!v)return;const r=t.closest("tr");
  if(t.hasAttribute("data-sq")||t.hasAttribute("data-sp")){const s=v.svc[+r.dataset.si];if(!s)return;if(t.hasAttribute("data-sq"))s.qty=t.value;else s.pr=pnum(t.value);r.querySelector(".am").textContent=money(num(s.qty)*pnum(s.pr))}
@@ -1965,8 +1987,8 @@ $("#tt_bill").addEventListener("input",e=>{
  else return;
  touch("v",v);ttSums(v);
 });
-$("#tt_bill").addEventListener("change",e=>{const t=e.target;if(t.matches("[data-sq],[data-sp],[data-dp],#tt_disc")){ttLists();ttBill()}else if(t.id==="tt_amt"){t.value=pnum(t.value)?money(t.value):""}});
-$("#tt_bill").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="tt_amt"||e.target.id==="tt_note")){e.preventDefault();ttPay()}});
+$("#tt_bill").addEventListener("change",e=>{const t=e.target;if(t.matches("[data-sq],[data-sp],[data-dp],#tt_disc")){ttLists();ttBill()}else if(t.id==="tt_amt"||t.id==="pe_amt"){t.value=pnum(t.value)?money(t.value):""}});
+$("#tt_bill").addEventListener("keydown",e=>{const id=e.target.id||"";if(e.key==="Enter"&&(id==="tt_amt"||id==="tt_note")){e.preventDefault();ttPay()}else if(id.startsWith("pe_")&&e.target.tagName==="INPUT"){if(e.key==="Enter"){e.preventDefault();peSave()}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();peClose()}}});
 $("#tt_bill").addEventListener("click",e=>{
  const v=MAP.v.get(TT.vid);if(!v)return;const b=e.target.closest("button");if(!b)return;
  if(b.dataset.m){TT.m=b.dataset.m;$$("#tt_m [data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===TT.m))}
@@ -1976,8 +1998,54 @@ $("#tt_bill").addEventListener("click",e=>{
  else if(b.id==="tt_huy")confirm2(b,"Bấm lần nữa để hủy",()=>{v.st="huy";put("v",v);toast("Đã hủy lượt khám");TT.vid="";ttLists();ttBill()});
  else if(b.dataset.sa!==undefined){svcAdd(v,b.dataset.sa);put("v",v);ttLists();ttBill()}
  else if(b.hasAttribute("data-sd")){v.svc.splice(+b.closest("tr").dataset.si,1);put("v",v);ttLists();ttBill()}
- else if(b.dataset.pd!==undefined){const x=v.pays[+b.dataset.pd];if(x&&confirm("Xóa lần thu "+vnd(x.amt)+" lúc "+tstr(x.at)+"?")){v.pays.splice(+b.dataset.pd,1);put("v",v);ttLists();ttBill()}}
+ else if(b.hasAttribute("data-pe")){TT.ed=+b.closest("tr").dataset.pi;const x=v.pays[TT.ed];TT.em=x&&x.m||"tm";ttBill();setTimeout(()=>{const a=$("#pe_amt");if(a){a.focus();a.select()}},20)}
+ else if(b.dataset.pm){TT.em=b.dataset.pm;$$("#pe_m [data-pm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pm===TT.em))}
+ else if(b.id==="pe_save")peSave();
+ else if(b.id==="pe_cancel")peClose();
+ else if(b.id==="pe_del"){const x=v.pays[TT.ed];if(!x)return;confirm2(b,"Bấm lần nữa để xóa",()=>{const why=($("#pe_why").value||"").trim();v.pays.splice(TT.ed,1);plog(v,"Xóa "+payDesc(x)+(why?". Lý do: "+why:""));TT.ed=-1;put("v",v);toast("Đã xóa lần thu "+vnd(x.amt));ttLists();ttBill()})}
+ else if(b.id==="tt_rf"){const bb=bill(v);if(bb.owe>=0)return;const amt=-bb.owe;v.pays.push({amt,m:"tm",at:Date.now(),note:"Trả lại tiền thừa",rf:1});plog(v,"Ghi trả lại khách "+vnd(amt));put("v",v);toast("Đã ghi trả lại khách "+vnd(amt));ttLists();ttBill()}
 });
+/* ----- Sửa / xóa lần thu đã ghi (có lưu lịch sử sửa) ----- */
+const payDesc=x=>(x.rf?"lần trả lại khách ":"lần thu ")+fmtD(dOf(x.at))+" "+tstr(x.at)+" · "+vnd(x.amt)+(x.rf?"":" · "+(METH[x.m]||""));
+function plog(v,t){(v.plog=v.plog||[]).push({at:Date.now(),t})}
+function ttPays(v){
+ const ps=v.pays||[],lg=v.plog||[];if(!ps.length&&!lg.length)return "";
+ const today=todayStr(),seg=`<div class="seg" id="pe_m">${Object.entries(METH).map(([k,l])=>`<button type="button" data-pm="${k}" aria-pressed="${TT.em===k}">${l}</button>`).join("")}</div>`;
+ const rows=ps.map((x,i)=>{
+  if(i===TT.ed){const d=dOf(x.at);return `<tr class="ped" data-pi="${i}"><td colspan="5"><div class="pedf">
+   <label class="fl"><span>${x.rf?"Số tiền trả lại":"Số tiền đã thu"}</span><input class="amt" id="pe_amt" inputmode="numeric" value="${money(x.amt)}" autocomplete="off"></label>
+   ${x.rf?"<span></span>":`<div class="fl"><span>Hình thức</span>${seg}</div>`}
+   <label class="fl"><span>Ngày thu</span><input type="date" id="pe_d" value="${d}" min="${d<v.date?d:v.date}" max="${d>today?d:today}"></label>
+   <label class="fl"><span>Giờ</span><input type="time" id="pe_t" value="${tstr(x.at)}"></label>
+   <label class="fl wide"><span>Ghi chú</span><input id="pe_note" value="${esc(x.note||"")}" autocomplete="off"></label>
+   <label class="fl wide"><span>Lý do sửa <i>(nên ghi để sau này đối chiếu)</i></span><input id="pe_why" placeholder="VD: thu nhầm số tiền, khách chuyển khoản…" autocomplete="off"></label>
+   <div class="acts"><button class="btn ok" id="pe_save">Lưu thay đổi</button><button class="btn" id="pe_cancel">Hủy</button><span class="sp"></span><button class="btn ghost dng" id="pe_del">${x.rf?"Xóa lần trả lại này":"Xóa lần thu này"}</button></div>
+  </div></td></tr>`}
+  const ed=lg.length&&(x.ed||0);
+  return `<tr class="${x.rf?"rf":""}" data-pi="${i}"><td class="nw">${dOf(x.at)!==today?fmtD(dOf(x.at))+" ":"Hôm nay "}${tstr(x.at)}${ed?`<span class="edt" title="Lần thu này đã được sửa ${x.ed} lần – xem Lịch sử sửa tiền">đã sửa</span>`:""}</td><td>${x.rf?"Trả lại khách":METH[x.m]||""}</td><td class="hm sm">${esc(x.note||"")}</td><td class="num"><b>${x.rf?"− ":""}${money(x.amt)}</b></td><td class="pa"><button class="btn sm ghost" data-pe title="Sửa số tiền, hình thức, ngày giờ, ghi chú hoặc xóa">✎ Sửa</button></td></tr>`;
+ }).join("");
+ return `<div class="pays"><div class="ph"><b>Các lần đã thu</b><span class="sm">Thu nhầm số tiền, nhầm hình thức hay nhầm ngày thì bấm “✎ Sửa”.</span></div>
+ ${ps.length?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Ngày giờ</th><th>Hình thức</th><th class="hm">Ghi chú</th><th class="num">Số tiền</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="hint">Chưa có lần thu nào.</p>`}
+ ${lg.length?`<details class="plog"><summary>Lịch sử sửa tiền (${lg.length})</summary><ul>${lg.slice().reverse().map(l=>`<li><span class="num">${fmtD(dOf(l.at))} ${tstr(l.at)}</span> · ${esc(l.t)}</li>`).join("")}</ul></details>`:""}
+ </div>`;
+}
+function peClose(){TT.ed=-1;ttBill()}
+function peSave(){
+ const v=MAP.v.get(TT.vid);if(!v)return;const x=v.pays[TT.ed];if(!x)return;
+ const amt=pnum($("#pe_amt").value);if(!amt){toast("Nhập số tiền. Muốn bỏ hẳn lần thu này thì bấm “Xóa lần thu này”.");$("#pe_amt").focus();return}
+ const d=$("#pe_d").value||dOf(x.at),tm=($("#pe_t").value||tstr(x.at)).split(":"),dt=pdate(d);dt.setHours(+tm[0]||0,+tm[1]||0,new Date(x.at).getSeconds());
+ const at=dt.getTime();if(at>Date.now()+6e4){toast("Ngày giờ thu không được sau thời điểm hiện tại");$("#pe_d").focus();return}
+ if(d<v.date&&d!==dOf(x.at)){toast("Ngày thu không được trước ngày khám ("+fmtD(v.date)+")");$("#pe_d").focus();return}
+ const note=($("#pe_note").value||"").trim(),m=x.rf?x.m:TT.em,why=($("#pe_why").value||"").trim(),ch=[];
+ if(amt!==pnum(x.amt))ch.push("số tiền "+money(x.amt)+" → "+money(amt));
+ if(m!==x.m)ch.push((METH[x.m]||"?")+" → "+(METH[m]||"?"));
+ if(dOf(at)!==dOf(x.at)||tstr(at)!==tstr(x.at))ch.push("ngày giờ "+fmtD(dOf(x.at))+" "+tstr(x.at)+" → "+fmtD(dOf(at))+" "+tstr(at));
+ if(note!==(x.note||""))ch.push("ghi chú “"+(x.note||"")+"” → “"+note+"”");
+ if(!ch.length){peClose();toast("Không có gì thay đổi");return}
+ plog(v,"Sửa "+payDesc(x)+": "+ch.join("; ")+(why?". Lý do: "+why:""));
+ Object.assign(x,{amt,m,at,note,ed:(x.ed||0)+1});v.pays.sort((a,b)=>a.at-b.at);
+ TT.ed=-1;put("v",v);const b=bill(v);toast("Đã sửa lần thu"+(b.owe>0?" · còn phải thu "+vnd(b.owe):b.owe<0?" · thu thừa "+vnd(-b.owe):" · đã thu đủ"));ttLists();ttBill();
+}
 
 /* ===================== LỊCH HẸN ===================== */
 let AP={day:"",flt:"all",lost:false};
@@ -2192,7 +2260,7 @@ function stats(f,t){
  const S={paid:0,np:0,byM:{},n:0,net:0,gross:0,disc:0,drug:0,owe:0,items:new Map(),dx:new Map(),newp:0,x:0,xc:new Map()},hv=new Set();
  DB.v.forEach(v=>{
   if(v.st==="huy")return;hv.add(v.pid);
-  (v.pays||[]).forEach(x=>{const d=dOf(x.at);if(d>=f&&d<=t){const a=pnum(x.amt);S.paid+=a;S.np++;S.byM[x.m]=(S.byM[x.m]||0)+a}});
+  (v.pays||[]).forEach(x=>{const d=dOf(x.at);if(d>=f&&d<=t){const a=pamt(x);S.paid+=a;S.np++;S.byM[x.m]=(S.byM[x.m]||0)+a}});
   if(v.date<f||v.date>t)return;
   const b=bill(v);S.n++;S.net+=b.net;S.gross+=b.gross;S.disc+=b.disc;S.drug+=b.drug;if(b.owe>0&&v.st==="xong")S.owe+=b.owe;
   (v.svc||[]).forEach(s=>{const a=Math.round(num(s.qty)*pnum(s.pr));if(a)S.items.set(s.n,(S.items.get(s.n)||0)+a)});
@@ -2220,7 +2288,7 @@ function payBuckets(f,t){   // thực thu theo giờ (1 ngày) / ngày (≤ 62 n
  const ps=paysIn(f,t),n=daysBetween(f,t)+1,B=new Map();
  const mode=n===1?"h":n<=62?"d":"m";
  const key=x=>mode==="h"?new Date(x.x.at).getHours():mode==="d"?x.d:x.d.slice(0,7);
- ps.forEach(x=>{const k=key(x),b=B.get(k)||{v:0,c:0};b.v+=pnum(x.x.amt);b.c++;B.set(k,b)});
+ ps.forEach(x=>{const k=key(x),b=B.get(k)||{v:0,c:0};b.v+=pamt(x.x);b.c++;B.set(k,b)});
  const pts=[],P=(k,lab,full)=>{const b=B.get(k)||{v:0,c:0};pts.push({lab,full,v:b.v,sub:b.c?b.c+" lần thu":""})};
  if(mode==="h"){const hs=[...B.keys()];const a=Math.min(7,...hs),z=Math.max(17,...hs);for(let h=a;h<=z;h++)P(h,h+"h",p2(h)+":00 – "+p2(h)+":59 · "+fmtD(f))}
  else if(mode==="d"){for(let d=f;d<=t;d=addD(d,1))P(d,fmtDs(d),DOWN[pdate(d).getDay()]+", "+fmtD(d))}
@@ -2339,7 +2407,7 @@ function dtRender(){
  $("#dt_x").innerHTML=xs.length?`<div class="tblwrap" style="max-height:300px"><table class="tbl"><tbody>${xs.map(x=>`<tr data-xid="${x.id}"><td class="sm">${fmtD(x.date)}</td><td>${esc(x.note||"")}<div class="sm">${esc(x.cat||"")}</div></td><td class="num">${money(x.amt)}</td><td style="width:34px"><button class="ib dng" data-xd title="Xóa khoản chi" aria-label="Xóa khoản chi">✕</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="hint" style="margin:0">Chưa có khoản chi nào trong khoảng này.</p>`;
  const ps=paysIn(R.f,R.t);setPill("dt_pn",ps.length);
  $("#dt_pays").innerHTML=`<thead><tr><th>Thời gian</th><th class="hm">Số phiếu</th><th>Người bệnh</th><th class="hm">Hình thức</th><th class="num">Số tiền</th></tr></thead><tbody>`
-  +(ps.slice(0,300).map(({v,x})=>{const p=P(v.pid);return `<tr class="click" data-vid="${v.id}" tabindex="0"><td class="sm">${fmtD(dOf(x.at))} ${tstr(x.at)}</td><td class="hm sm">${rcNo(v)}</td><td class="nm">${esc(UP(p.name))}<div class="sm" style="text-transform:none;font-weight:400">${esc(p.code)}${x.note?" · "+esc(x.note):""}</div></td><td class="hm">${METH[x.m]||""}</td><td class="num"><b>${money(x.amt)}</b></td></tr>`}).join("")
+  +(ps.slice(0,300).map(({v,x})=>{const p=P(v.pid);return `<tr class="click" data-vid="${v.id}" tabindex="0" title="Bấm để xem hoặc sửa lần thu"><td class="sm">${fmtD(dOf(x.at))} ${tstr(x.at)}</td><td class="hm sm">${rcNo(v)}</td><td class="nm">${esc(UP(p.name))}<div class="sm" style="text-transform:none;font-weight:400">${esc(p.code)}${x.note?" · "+esc(x.note):""}</div></td><td class="hm">${x.rf?"Trả lại khách":METH[x.m]||""}</td><td class="num"><b${x.rf?' style="color:var(--danger)"':""}>${x.rf?"− ":""}${money(x.amt)}</b></td></tr>`}).join("")
   ||`<tr><td colspan="5"><div class="empty">Chưa có khoản thu nào.</div></td></tr>`)
   +(ps.length>300?`<tr><td colspan="5" class="sm">… còn ${ps.length-300} lần thu nữa. Bấm “Xuất Excel phiếu thu” để xem đủ.</td></tr>`:"")+`</tbody>${ps.length?`<tfoot><tr><td colspan="4" class="num" style="text-align:right">Cộng ${ps.length} lần thu</td><td class="num">${money(S.paid)}</td></tr></tfoot>`:""}`;
 }
@@ -2364,7 +2432,7 @@ $("#dt_csv").onclick=()=>{
  const R=perRange(DT.k,DT.f,DT.t),ps=paysIn(R.f,R.t).reverse();
  if(!ps.length){toast("Không có khoản thu nào trong khoảng này");return}
  dlExcel("phieu-thu-"+R.f+"_"+R.t+".csv",[["Ngày thu","Giờ","Số phiếu","Mã BN","Họ và tên","Ngày khám","Chẩn đoán","Nội dung","Hình thức","Ghi chú","Số tiền (đồng)"],
-  ...ps.map(({v,x})=>{const p=P(v.pid);return [fmtD(dOf(x.at)),tstr(x.at),rcNo(v),p.code,p.name,fmtD(v.date),v.dx,[...(v.svc||[]).map(s=>s.n),...(bill(v).drug?["Tiền thuốc"]:[])].join(", "),METH[x.m]||"",x.note,pnum(x.amt)]})]);
+  ...ps.map(({v,x})=>{const p=P(v.pid);return [fmtD(dOf(x.at)),tstr(x.at),rcNo(v),p.code,p.name,fmtD(v.date),v.dx,[...(v.svc||[]).map(s=>s.n),...(bill(v).drug?["Tiền thuốc"]:[])].join(", "),(x.rf?"Trả lại khách · ":"")+(METH[x.m]||""),x.note,pamt(x)]})]);
 };
 
 /* ===================== DANH MỤC ===================== */
