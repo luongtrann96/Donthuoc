@@ -502,5 +502,19 @@
   "e": 0,
   "when": "sau ăn",
   "free": "Uống sáng 01 ống sau ăn"
+ },
+ {
+  "n": "Mộc Hoa Trắng - HT Hadiphar",
+  "a": "Mộc hương (10mg), Berberin clodid (5mg), Mộc hoa trắng (136mg)",
+  "g": "CẦM PHÂN",
+  "q": "",
+  "days": "15",
+  "unit": "viên",
+  "how": "Uống",
+  "m": 1,
+  "t": 0,
+  "e": 1,
+  "when": "sau ăn",
+  "free": "Uống 2 - 3 viên/lần, ngày 3 lần, sau 4 - 5 ngày uống 2 viên/lần, ngày 2 lần."
  }
 ]
